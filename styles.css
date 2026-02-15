@@ -1,0 +1,279 @@
+:root {
+  --bg: #f4f7f2;
+  --panel: #ffffffe8;
+  --ink: #11221a;
+  --muted: #425446;
+  --brand: #0f9d58;
+  --brand-dark: #0a6d3d;
+  --accent: #e0ff6d;
+  --danger: #b42318;
+  --line: #d7e2d8;
+  --ok: #027a48;
+  --warn: #b54708;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Barlow", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 15% 10%, #d8f8c2 0, transparent 35%),
+    radial-gradient(circle at 92% 90%, #d8ecff 0, transparent 30%), var(--bg);
+}
+
+.bg-shape {
+  position: fixed;
+  z-index: -1;
+  border-radius: 999px;
+  filter: blur(70px);
+}
+
+.bg-shape-a {
+  width: 300px;
+  height: 300px;
+  top: -50px;
+  right: -60px;
+  background: #9df5c7;
+}
+
+.bg-shape-b {
+  width: 260px;
+  height: 260px;
+  bottom: -80px;
+  left: -30px;
+  background: #e5ff87;
+}
+
+.app-shell {
+  width: min(980px, 92vw);
+  margin: 24px auto 40px;
+  display: grid;
+  gap: 16px;
+}
+
+.hero {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(150deg, #f5ffe8, #fff);
+  animation: reveal 420ms ease;
+}
+
+.hero h1 {
+  margin: 6px 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2rem, 2.8vw, 2.4rem);
+}
+
+.kicker {
+  margin: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--brand-dark);
+}
+
+.panel {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  backdrop-filter: blur(4px);
+  animation: reveal 500ms ease;
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.panel-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.grid-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+input,
+textarea,
+select {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  background: #fff;
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 14px #00000014;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(120deg, #0f9d58, #16b364);
+}
+
+.btn-secondary {
+  color: var(--ink);
+  background: var(--accent);
+}
+
+.btn-ghost {
+  color: var(--ink);
+  background: #fff;
+  border-color: var(--line);
+}
+
+.btn-danger {
+  color: #fff;
+  background: var(--danger);
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.reader {
+  width: 100%;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.matches {
+  display: grid;
+  gap: 10px;
+}
+
+.match-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: #fff;
+  display: grid;
+  gap: 8px;
+}
+
+.match-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.badge {
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+.badge-ok {
+  background: #ecfdf3;
+  color: var(--ok);
+}
+
+.badge-bad {
+  background: #fff2f0;
+  color: var(--danger);
+}
+
+.badge-wait {
+  background: #fff8eb;
+  color: var(--warn);
+}
+
+.summary {
+  margin-top: 0;
+  font-weight: 600;
+}
+
+.totals {
+  margin: 8px 0 10px;
+  font-weight: 700;
+  color: var(--brand-dark);
+}
+
+.bankroll {
+  margin: 8px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+
+.bankroll label {
+  min-width: 220px;
+}
+
+.status {
+  margin: 0;
+  color: var(--muted);
+}
+
+@keyframes reveal {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    width: 94vw;
+  }
+}
